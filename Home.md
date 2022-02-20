@@ -1,4 +1,4 @@
-# #欢迎来到 SudoItApi Wiki ！
+# 欢迎来到 SudoItApi Wiki ！
 ## Welcome to SudoItApi Wiki !
 
 点击导航栏内的项目以查看详细内容。
