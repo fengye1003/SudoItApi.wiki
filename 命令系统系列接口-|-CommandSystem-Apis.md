@@ -4,7 +4,7 @@
 
 此控制器下有以下接口可供使用 :
 
-##### ExecuteCommand
+##### ExecuteCommand - 执行命令 , 返回结果
 
 调用地址 : localhost:5000/SudoIt/Command/ExecuteCommand?Command=[CommandText]&Password=[Password]
 
@@ -33,7 +33,7 @@ C:\Users\Administrator\source\repos\SudoItApi\SudoItApi>1.exe&exit
 
 注意事项 : 为防止命令系统出现错误 , 程序会自动在命令末尾添加 "&exit" .
 
-##### SafeExecute
+##### SafeExecute - 安全执行命令 , 不接收结果
 
 调用地址 : localhost:5000/SudoIt/Command/SafeExecute?Command=[CommandText]&Password=[Password]
 
@@ -56,7 +56,7 @@ C:\Users\Administrator\source\repos\SudoItApi\SudoItApi>1.exe&exit
 
 说明 : 使用 SafeExecute 可以避免由于命令执行时间太长或递归导致的服务端不响应 . 
 
-##### PostApi
+##### PostApi - POST接口模式
 
 调用地址 : localhost:5000/SudoIt/Command/PostApi
 
