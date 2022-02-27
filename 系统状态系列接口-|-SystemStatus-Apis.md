@@ -4,7 +4,7 @@
 
 此控制器下有以下接口可供使用 :
 
-##### Test
+##### Test - 测试接口连通性
 
 调用地址 : localhost:5000/SudoIt/Service/Test
 
@@ -18,7 +18,7 @@
 
 若服务未运行或异常 , 则不会产生返回值 .
 
-##### Status
+##### Status - 获取系统状态与部分硬件指标
 
 调用地址 : localhost:5000/SudoIt/Service/Status
 
@@ -51,7 +51,7 @@ Controller address : localhost:5000/SudoIt/Service/
 
 The following interfaces are available under this controller :
 
-##### Test
+##### Test - Test interface connectivity
 
 Call address : localhost:5000/SudoIt/Service/Test
 
@@ -65,7 +65,7 @@ If the service is running normally, the result will be {"status": "Service is on
 
 If the service is not running or is abnormal, no return value is generated.
 
-##### Status
+##### Status - Obtain system status and some hardware indicators
 
 Called from: localhost:5000/SudoIt/Service/Status
 
