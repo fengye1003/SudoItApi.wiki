@@ -102,3 +102,179 @@
 返回值示例 : 
 
 `{"status":"Success."}`
+
+##### DeleteFile - 删除文件
+
+调用地址 : localhost:5000/SudoIt/FileSystem/DeleteFile?Password=[Password]&Path=[FilePath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/DeleteFile?Password=123456&Path=D:/1.txt
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### CopyFile - 复制文件
+
+调用地址 : localhost:5000/SudoIt/FileSystem/MoveFile?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| FromPath | 起始文件路径 | 是 |
+| ToPath | 目标文件路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/CopyFile?Password=123456&FromPath=D:/1.txt&ToPath=E:/2.txt
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### GetFileInfo - 获取文件信息
+
+调用地址 : localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=[Password]&Path=[FilePath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=123456&Path=E:/1.txt
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"CreationTime":"2022-01-16-12:23:43","LastAccess":"2022-01-16-12:23:43","LastWrite":"2022-01-11-22:03:01"}`
+
+##### ReadFile - 获取文件内容(文本)
+
+调用地址 : localhost:5000/SudoIt/FileSystem/ReadFile?Password=[Password]&Path=[FilePath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/ReadFileInfo?Password=123456&Path=E:/1.txt
+
+返回值 : 文本
+
+返回值示例 : 
+
+`This is the text of 1.txt.`
+
+##### WriteFile - 写入并覆盖文件(文本)
+
+调用地址 : localhost:5000/SudoIt/FileSystem/WriteFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+| Text | 需写入的内容 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/WriteFile?Password=123456&Path=E:/1.txt&Text=123
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+备注 : 此操作将覆盖文件内原有的所有内容 .
+
+##### WriteToFile - 写入到文件末尾(文本)
+
+调用地址 : localhost:5000/SudoIt/FileSystem/WriteToFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+| Text | 需写入的内容 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/WriteFile?Password=123456&Path=E:/1.txt&Text=123
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+备注 : 若文件原内容为 "1" , 那么如上写入后文件内容为 "1123".
+
+##### DownloadFile - 向客户端传输文件
+
+调用地址 : localhost:5000/SudoIt/FileSystem/DownloadFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 需传输的文件路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/DownloadFile?Password=123456&Path=E:/1.txt&Text=123
+
+返回值 : 文件
+
+返回值示例 : 
+
+浏览器弹出下载 "1.txt" 的文件弹窗.
+
+##### RenameFile - 修改文件名称
+
+调用地址 : localhost:5000/SudoIt/FileSystem/RenameFile?Password=[Password]&Path=[FilePath]&Name=[Name]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+| Name | 重命名后的文件名称 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/RenameFile?Password=123456&Path=E:/1.txt&Name=123.txt
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
