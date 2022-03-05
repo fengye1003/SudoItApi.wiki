@@ -335,7 +335,7 @@
 | Password | 密码 | 是 |
 | Path | 目录路径 | 是 |
 
-完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/DeleteFile?Password=123456&Path=D:/1/
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/DeleteDir?Password=123456&Path=D:/1/
 
 返回值 : Json
 
@@ -345,7 +345,7 @@
 
 ##### CopyDir - 复制目录
 
-调用地址 : localhost:5000/SudoIt/FileSystem/MoveFile?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+调用地址 : localhost:5000/SudoIt/FileSystem/CopyDir?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
 
 调用方式 : GET
 
@@ -365,9 +365,9 @@
 
 `{"status":"Success."}`
 
-##### GetDirInfo - 获取文件信息
+##### GetDirInfo - 获取目录信息
 
-调用地址 : localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=[Password]&Path=[FilePath]
+调用地址 : localhost:5000/SudoIt/FileSystem/GetDirInfo?Password=[Password]&Path=[FilePath]
 
 调用方式 : GET
 
@@ -384,4 +384,26 @@
 
 返回值示例 : 
 
-`{"CreationTime":"2022-01-16-12:23:43","LastAccess":"2022-01-16-12:23:43","LastWrite":"2022-01-11-22:03:01"}`
+`{"CreationTime":"2022-01-16-12:24:20","Parent":"E:/dir1","LastAccess":"2022-01-19-16:49:20","LastWrite":"2022-01-16-12:24:50","Root":"E:/"}`
+
+##### RenameDir - 修改目录名称
+
+调用地址 : localhost:5000/SudoIt/FileSystem/RenameDir?Password=[Password]&Path=[FilePath]&Name=[Name]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 文件路径 | 是 |
+| Name | 重命名后的目录名称 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/RenameDir?Password=123456&Path=E:/dir1/&Name=dir3
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
