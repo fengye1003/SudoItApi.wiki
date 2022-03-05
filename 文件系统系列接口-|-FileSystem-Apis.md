@@ -180,7 +180,7 @@
 | Password | 密码 | 是 |
 | Path | 文件路径 | 是 |
 
-完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/ReadFileInfo?Password=123456&Path=E:/1.txt
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=123456&Path=E:/1.txt
 
 返回值 : 文本
 
@@ -278,3 +278,110 @@
 返回值示例 : 
 
 `{"status":"Success."}`
+
+##### MkDir - 创建目录
+
+调用地址 : localhost:5000/SudoIt/FileSystem/MkDir?Password=[Password]&Path=[Path]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 需创建的目录路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/MkDir?Password=123456&Path=D:/1/
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### MoveDir - 移动目录
+
+调用地址 : localhost:5000/SudoIt/FileSystem/MoveDir?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| FromPath | 起始目录路径 | 是 |
+| ToPath | 目标目录路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/MoveDir?Password=123456&FromPath=D:/1/&ToPath=E:/2/
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### DeleteDir - 删除目录
+
+调用地址 : localhost:5000/SudoIt/FileSystem/DeleteDir?Password=[Password]&Path=[FilePath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 目录路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/DeleteFile?Password=123456&Path=D:/1/
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### CopyDir - 复制目录
+
+调用地址 : localhost:5000/SudoIt/FileSystem/MoveFile?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| FromPath | 起始目录路径 | 是 |
+| ToPath | 目标目录路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/CopyDir?Password=123456&FromPath=D:/1/&ToPath=E:/2/
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"status":"Success."}`
+
+##### GetDirInfo - 获取文件信息
+
+调用地址 : localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=[Password]&Path=[FilePath]
+
+调用方式 : GET
+
+参数 :
+
+| 参数名称 | 作用 | 是否必填 |
+| :------------: | :------------: | :------------: |
+| Password | 密码 | 是 |
+| Path | 目录路径 | 是 |
+
+完整调用路径(示例) : http://localhost:5000/SudoIt/FileSystem/GetDirInfo?Password=123456&Path=E:/1.txt
+
+返回值 : Json
+
+返回值示例 : 
+
+`{"CreationTime":"2022-01-16-12:23:43","LastAccess":"2022-01-16-12:23:43","LastWrite":"2022-01-11-22:03:01"}`
