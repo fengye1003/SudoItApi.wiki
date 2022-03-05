@@ -407,3 +407,417 @@
 返回值示例 : 
 
 `{"status":"Success."}`
+
+
+
+### File system interface
+
+**Note: For compatibility with systems such as Linux, the path identifier of the file system will be "/" instead of "\\"**.
+
+Note: For development convenience, the program will add a return option at the top of the file list. 
+
+Controller address : localhost:5000/SudoIt/FileSystem/
+
+The following interfaces are available under this controller :
+
+##### GetDrives - Get all disks
+
+Called from : localhost:5000/SudoIt/FileSystem/GetDrives?Password=[Password]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+
+Full call path (example): http://localhost:25565/SudoIt/FileSystem/GetDrives?Password=123456
+
+Return Value : Array
+
+Return value example : 
+
+`[
+"C:/",
+"D:/",
+"E:/"
+]`
+
+##### GetList - Get a list of files
+
+Called from : localhost:5000/SudoIt/FileSystem/GetList?Password=[Password]&Path=[Path]&Num=\<PageNum\>&Page=\<Page\>
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| Path | Path to be queried | Yes |
+| Num | Number of items per page | No - no paging by default |
+| Page | page | no |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/GetList?Password=123456&Path=C:/&Num=3&Page=1
+
+Return Value : Json
+
+Return Value Example : 
+
+`{
+"..." : "Back",
+"bootmgr": "File",
+"BOOTNXT": "File",
+"DumpStack.log": "File"
+}`
+
+##### MkFile - create file
+
+Called from : localhost:5000/SudoIt/FileSystem/MkFile?Password=[Password]&Path=[Path]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| Path | Path of the file to be created | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/MkFile?Password=123456&Path=D:/1.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### MoveFile - Move a file
+
+Called from : localhost:5000/SudoIt/FileSystem/MoveFile?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| FromPath | From file path | Yes |
+| ToPath | Destination file path | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/MoveFile?Password=123456&FromPath=D:/1.txt&ToPath=E:/2.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### DeleteFile - Delete a file
+
+Called from : localhost:5000/SudoIt/FileSystem/DeleteFile?Password=[Password]&Path=[FilePath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes|
+| Path | file path | yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/DeleteFile?Password=123456&Path=D:/1.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### CopyFile - Copy a file
+
+Called from : localhost:5000/SudoIt/FileSystem/MoveFile?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| FromPath | From file path | Yes |
+| ToPath | Destination file path | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/CopyFile?Password=123456&FromPath=D:/1.txt&ToPath=E:/2.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### GetFileInfo - Get file information
+
+Called from : localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=[Password]&Path=[FilePath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Yes | Password | Yes|
+| Path | file path | yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=123456&Path=E:/1.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"CreationTime": "2022-01-16-12:23:43",`"LastAccess": "2022-01-16-12:23:43",`"LastWrite": "2022-01-11-22:03:01"}`
+
+##### ReadFile - Get the contents of a file (text)
+
+Called from : localhost:5000/SudoIt/FileSystem/ReadFile?Password=[Password]&Path=[FilePath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes|
+| Path | file path | yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/GetFileInfo?Password=123456&Path=E:/1.txt
+
+Return Value : Text
+
+Return value example : 
+
+`This is the text of 1.txt.`
+
+##### WriteFile - Writes and overwrites a file (text)
+
+Call address : localhost:5000/SudoIt/FileSystem/WriteFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| Path | file path | yes |
+| Text | Content to be written | Yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/WriteFile?Password=123456&Path=E:/1.txt&Text=123
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+Remarks : This operation will overwrite all the contents of the file .
+
+##### WriteToFile - Write to the end of the file (text)
+
+Call address : localhost:5000/SudoIt/FileSystem/WriteToFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes |
+| Path | file path | yes |
+| Text | Content to be written | Yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/WriteFile?Password=123456&Path=E:/1.txt&Text=123
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+Remarks : If the original content of the file is "1", then the content of the file will be "1123" after writing as above.
+
+##### DownloadFile - Transfer a file to the client
+
+Call address : localhost:5000/SudoIt/FileSystem/DownloadFile?Password=[Password]&Path=[FilePath]&Text=[Text]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password|Yes|
+| Path | Path of the file to be transferred | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/DownloadFile?Password=123456&Path=E:/1.txt&Text=123
+
+Return Value : File
+
+Return Value Example : 
+
+Browser popup for downloading the "1.txt" file.
+
+##### RenameFile - Modify the file name
+
+Called from : localhost:5000/SudoIt/FileSystem/RenameFile?Password=[Password]&Path=[FilePath]&Name=[Name]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes|
+| Path | file path | yes |
+| Name | Renamed file name | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/RenameFile?Password=123456&Path=E:/1.txt&Name=123.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### MkDir - Create a directory
+
+Called from : localhost:5000/SudoIt/FileSystem/MkDir?Password=[Password]&Path=[Path]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes |
+| Path | Path of the directory to be created | Yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/MkDir?Password=123456&Path=D:/1/
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### MoveDir - Move directory
+
+Called from : localhost:5000/SudoIt/FileSystem/MoveDir?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| FromPath | From directory path | Yes |
+| ToPath | Destination path | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/MoveDir?Password=123456&FromPath=D:/1/&ToPath=E:/2/
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### DeleteDir - Deletes a directory
+
+Called from : localhost:5000/SudoIt/FileSystem/DeleteDir?Password=[Password]&Path=[FilePath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| Path | directory path | yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/DeleteDir?Password=123456&Path=D:/1/
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### CopyDir - Copy directory
+
+Called from : localhost:5000/SudoIt/FileSystem/CopyDir?Password=[Password]&FromPath=[FromPath]&ToPath=[ToPath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password | Password | Yes|
+| FromPath | From directory path | Yes |
+| ToPath | Destination path | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/CopyDir?Password=123456&FromPath=D:/1/&ToPath=E:/2/
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+##### GetDirInfo - Get directory information
+
+Called from : localhost:5000/SudoIt/FileSystem/GetDirInfo?Password=[Password]&Path=[FilePath]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes|
+| Path | directory path | yes |
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/GetDirInfo?Password=123456&Path=E:/1.txt
+
+Return Value : Json
+
+Return value example : 
+
+`{"CreationTime": "2022-01-16-12:24:20", "Parent": "E:/dir1", "LastAccess": "2022-01-19-16:49:20", "LastWrite": "2022-01-16-12:24:50"," Root": "E:/"}`
+
+##### RenameDir - Change directory name
+
+Called from : localhost:5000/SudoIt/FileSystem/RenameDir?Password=[Password]&Path=[FilePath]&Name=[Name]
+
+Call method : GET
+
+Parameters :
+
+| Parameter Name | Function | Required or not |
+| :------------: | :------------: | :------------: |
+| Password |  Password | Yes|
+| Path | file path | yes |
+| Name | Name of the renamed directory | Yes|
+
+Full call path (example) : http://localhost:5000/SudoIt/FileSystem/RenameDir?Password=123456&Path=E:/dir1/&Name=dir3
+
+Return Value : Json
+
+Return value example : 
+
+`{"status": "Success."}`
+
+Translated with www.DeepL.com/Translator (free version)
